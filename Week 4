@@ -1,0 +1,48 @@
+# 🛡️ Black-Box Penetration Testing: Mediroza General Hospital (Lab Simulation)
+
+> **⚠️ LEGAL & ETHICAL DISCLAIMER:**  
+> This penetration test was conducted strictly within an authorized, controlled educational lab environment provided by **Networkwalks** (Batch B083). All target data, patient records, and corporate figures mentioned in the scenario are simulated for training purposes. No sensitive data, credentials, or PII (Personally Identifiable Information) are published in this repository.
+
+---
+
+## 📋 Project Overview
+* **Target:** `https://medirozahospital.com` (Authorized Lab Environment)
+* **Assessment Type:** Black-Box Web Application Penetration Test
+* **Duration:** 5 Days
+* **Objective:** Identify security vulnerabilities, demonstrate business impact through controlled exploitation, and provide actionable remediation steps[cite: 2, 7].
+
+---
+
+## 🛠️ Methodology & Tools Used
+The engagement followed standard penetration testing phases (Reconnaissance, Vulnerability Analysis, Exploitation, Post-Exploitation, and Reporting):
+* **Reconnaissance & Enumeration:** `[e.g., Nmap, Gobuster / Dirsearch, Burp Suite]`
+* **Web Exploitation:** `[e.g., Burp Suite, SQLmap / Manual Payload Testing]`
+* **Cryptography & Password Cracking:** `[e.g., John the Ripper, Hashcat, pdf2john]`
+* **Metadata & File Analysis:** `[e.g., ExifTool, Strings, Binwalk]`
+
+---
+
+## 🎯 Key Milestones & Technical Execution
+
+### Milestone 1: Initial Access & Authentication Bypass
+* **Objective:** Identify exposed entry points and gain unauthorized access to restricted portal areas[cite: 4].
+* **Execution:** Conducted directory enumeration and analyzed authentication input handling[cite: 4]. Exploited `[Insert Vulnerability, e.g., SQL Injection / Broken Access Control]` to bypass login controls and retrieve 3 encrypted patient lab reports.
+
+### Milestone 2: Cryptographic Analysis & File Decryption
+* **Objective:** Recover the contents of the 3 password-protected PDF reports.
+* **Execution:** Extracted file hashes and analyzed encryption mechanisms[cite: 5]. Applied targeted dictionary and rule-based attacks using `[e.g., John the Ripper / Hashcat]` with custom wordlists to decrypt all three files[cite: 5].
+
+### Milestone 3: Metadata Forensics & Critical Data Exposure
+* **Objective:** Uncover hidden server exposures leading to internal corporate data.
+* **Execution:** Performed deep metadata and property inspection on the decrypted PDFs using `[e.g., ExifTool]`[cite: 6]. Discovered an internal path/reference pointing to an exposed directory containing simulated employee salary records and shareholder details[cite: 3, 6].
+
+### Milestone 4: Risk Rating & Remediation
+* **Deliverable:** Compiled a formal executive and technical penetration testing report detailing risk severity (Critical/High/Medium) and step-by-step fixes.
+
+---
+
+## 🛡️ High-Level Remediation Summary
+1. **Input Validation & Parameterized Queries:** Implement prepared statements to prevent authentication bypass/injection attacks.
+2. **Strong Access Controls:** Enforce Role-Based Access Control (RBAC) and disable directory listing on the web server.
+3. **Document Sanitization:** Strip sensitive metadata from PDFs before uploading them to web-facing servers.
+4. **Strong Encryption Policies:** Enforce complex passwords/encryption standards for confidential patient documents.
